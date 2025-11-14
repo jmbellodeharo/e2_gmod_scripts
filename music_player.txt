@@ -1,0 +1,215 @@
+@name music_player
+@inputs EGP:wirelink
+@outputs 
+@persist Songs:array Positions:array SongsDuration:array
+@trigger 
+@strict
+@model models/props/cs_office/radio.mdl
+
+interval(100)
+
+
+#TODO
+#   - Let other players change songs
+#   - Add volume control buttons
+
+if(first()){
+    
+    Siguiente = 1
+    CurrentSong = 1
+    Songs:pushString("music/hl1_song10.mp3")
+    Songs:pushString("music/hl1_song11.mp3")
+    Songs:pushString("music/hl1_song14.mp3")
+    Songs:pushString("music/hl1_song15.mp3")
+    Songs:pushString("music/hl1_song17.mp3")
+    Songs:pushString("music/hl1_song19.mp3")
+    Songs:pushString("music/hl1_song20.mp3")
+    Songs:pushString("music/hl1_song21.mp3")
+    Songs:pushString("music/hl1_song24.mp3")
+    Songs:pushString("music/hl1_song25_remix3.mp3")
+    Songs:pushString("music/hl1_song26.mp3")
+    Songs:pushString("music/hl1_song3.mp3")
+    Songs:pushString("music/hl1_song5.mp3")
+    Songs:pushString("music/hl1_song6.mp3")
+    Songs:pushString("music/hl1_song9.mp3")
+    Songs:pushString("music/hl2_ambient_1.wav")
+    Songs:pushString("music/hl2_intro.mp3")
+    Songs:pushString("music/hl2_song0.mp3")
+    Songs:pushString("music/hl2_song1.mp3")
+    Songs:pushString("music/hl2_song10.mp3")
+    Songs:pushString("music/hl2_song11.mp3")
+    Songs:pushString("music/hl2_song12_long.mp3")
+    Songs:pushString("music/hl2_song13.mp3")
+    Songs:pushString("music/hl2_song14.mp3")
+    Songs:pushString("music/hl2_song15.mp3")
+    Songs:pushString("music/hl2_song16.mp3")
+    Songs:pushString("music/hl2_song17.mp3")
+    Songs:pushString("music/hl2_song19.mp3")
+    Songs:pushString("music/hl2_song2.mp3")
+    Songs:pushString("music/hl2_song20_submix0.mp3")
+    Songs:pushString("music/hl2_song20_submix4.mp3")
+    Songs:pushString("music/hl2_song23_suitsong3.mp3")
+    Songs:pushString("music/hl2_song25_teleporter.mp3")
+    Songs:pushString("music/hl2_song26.mp3")
+    Songs:pushString("music/hl2_song26_trainstation1.mp3")
+    Songs:pushString("music/hl2_song27_trainstation2.mp3")
+    Songs:pushString("music/hl2_song28.mp3")
+    Songs:pushString("music/hl2_song29.mp3")
+    Songs:pushString("music/hl2_song3.mp3")
+    Songs:pushString("music/hl2_song30.mp3")
+    Songs:pushString("music/hl2_song31.mp3")
+    Songs:pushString("music/hl2_song32.mp3")
+    Songs:pushString("music/hl2_song33.mp3")
+    Songs:pushString("music/hl2_song4.mp3")
+    Songs:pushString("music/hl2_song6.mp3")
+    Songs:pushString("music/hl2_song7.mp3")
+    Songs:pushString("music/hl2_song8.mp3")
+    Songs:pushString("music/radio1.mp3")
+    Songs:pushString("music/ravenholm_1.mp3")
+     
+    SongsDuration:pushNumber(46.495)
+    SongsDuration:pushNumber(15.415)
+    SongsDuration:pushNumber(40.249)
+    SongsDuration:pushNumber(53.612)
+    SongsDuration:pushNumber(55.133)
+    SongsDuration:pushNumber(33.069)
+    SongsDuration:pushNumber(24.3)
+    SongsDuration:pushNumber(28.228)
+    SongsDuration:pushNumber(25.833)
+    SongsDuration:pushNumber(27.165)
+    SongsDuration:pushNumber(16.716)
+    SongsDuration:pushNumber(58.616)
+    SongsDuration:pushNumber(42.792)
+    SongsDuration:pushNumber(44.475)
+    SongsDuration:pushNumber(26.665)
+    SongsDuration:pushNumber(7.941)
+    SongsDuration:pushNumber(28.28)
+    SongsDuration:pushNumber(11.365)
+    SongsDuration:pushNumber(43.715)
+    SongsDuration:pushNumber(14.554)
+    SongsDuration:pushNumber(15.387)
+    SongsDuration:pushNumber(22.484)
+    SongsDuration:pushNumber(26.812)
+    SongsDuration:pushNumber(79.638)
+    SongsDuration:pushNumber(30.798)
+    SongsDuration:pushNumber(75.729)
+    SongsDuration:pushNumber(27.211)
+    SongsDuration:pushNumber(51.499)
+    SongsDuration:pushNumber(62.83)
+    SongsDuration:pushNumber(46.007)
+    SongsDuration:pushNumber(62.076)
+    SongsDuration:pushNumber(19.328)
+    SongsDuration:pushNumber(20.593)
+    SongsDuration:pushNumber(31.019)
+    SongsDuration:pushNumber(30.239)
+    SongsDuration:pushNumber(24.057)
+    SongsDuration:pushNumber(6.684)
+    SongsDuration:pushNumber(60.346)
+    SongsDuration:pushNumber(45.379)
+    SongsDuration:pushNumber(46.263)
+    SongsDuration:pushNumber(43.929)
+    SongsDuration:pushNumber(19.003)
+    SongsDuration:pushNumber(37.37)
+    SongsDuration:pushNumber(26.209)
+    SongsDuration:pushNumber(20.14)
+    SongsDuration:pushNumber(22.562)
+    SongsDuration:pushNumber(29.868)
+    SongsDuration:pushNumber(13.285)
+    SongsDuration:pushNumber(13.819)
+    
+    EGP:egpClear()
+    EGP:egpDrawTopLeft(1)
+    
+    # Draw text
+    EGP:egpText(1, "Song name", vec2(30,20))
+    EGP:egpColor(1, vec(255, 255, 0))
+    # Draw song box outline
+    EGP:egpBoxOutline(2, vec2(30,40), vec2(300, 35))
+    # Draw song box outline
+    EGP:egpText(3, Songs[CurrentSong, string], vec2(38,45))
+    EGP:egpColor(3, vec(75, 75, 75))
+    
+    # Draw buttons
+    ## Draw pause
+    EGP:egpBox(4, vec2(100,80), vec2(50,50))
+    EGP:egpColor(4, vec(255, 0, 0))
+    ## Draw play
+    EGP:egpTriangle(6, vec2(30,80), vec2(80,110), vec2(30,140))
+    EGP:egpColor(6, vec(0, 255, 0))
+    ## Draw previous song
+    EGP:egpBox(7, vec2(180,80), vec2(20,50))
+    EGP:egpTriangle(8, vec2(240,80), vec2(190,110), vec2(240,140))
+    EGP:egpColor(7, vec(255, 94, 5))
+    EGP:egpColor(8, vec(255, 94, 5))
+    ## Draw next song
+    EGP:egpTriangle(9, vec2(260,80), vec2(310,110), vec2(260,140))
+    EGP:egpBox(10, vec2(300,80), vec2(20,50))
+    EGP:egpColor(9, vec(255, 94, 5))
+    EGP:egpColor(10, vec(255, 94, 5))
+    # Draw volume up
+    
+    # Draw volume down
+    
+    EGP:egpDrawTopLeft(0)
+
+    # Play Start x,y
+    Positions:pushVector2(vec2(29,79))
+    # Play Stop x,y
+    Positions:pushVector2(vec2(78,127))
+    # Stop Start x,y
+    Positions:pushVector2(vec2(98,79))
+    # Stop Stop x,y
+    Positions:pushVector2(vec2(151,129))
+    # Previous Start x,y
+    Positions:pushVector2(vec2(178,79))
+    # Previous Stop x,y
+    Positions:pushVector2(vec2(240,128))
+    # Next Start x,y
+    Positions:pushVector2(vec2(260,78))
+    # Next Stop x,y
+    Positions:pushVector2(vec2(319,130))
+}
+
+if((owner():keyUse() && EGP:egpCursor(owner()):x() != -1) || owner():keyPressed("G") || owner():keyPressed("H") || owner():keyPressed("J") || owner():keyPressed("K")){
+    Cursor = EGP:egpCursor(owner())
+    if(inrange(EGP:egpCursor(owner()), Positions[1,vector2], Positions[2,vector2]) || owner():keyPressed("G")){
+        print("PLAY")
+        soundPlay(1,0, Songs[CurrentSong, string])
+        timer("play_sound", 40000 + (SongsDuration[CurrentSong, number] * 1000))
+    }elseif(inrange(EGP:egpCursor(owner()), Positions[3,vector2], Positions[4,vector2]) || owner():keyPressed("H")){
+        print("STOP")
+        soundStop(1)
+        stoptimer("play_sound")
+    }elseif(inrange(EGP:egpCursor(owner()), Positions[5,vector2], Positions[6,vector2]) || owner():keyPressed("J")){
+        print("PREVIOUS")
+        if(CurrentSong-1 >= 1){
+            CurrentSong--
+            soundPlay(1,0, Songs[CurrentSong, string])
+            timer("play_sound", 40000 + (SongsDuration[CurrentSong, number] * 1000))
+            EGP:egpText(3, Songs[CurrentSong, string], vec2(38,45))
+        }
+
+    }elseif(inrange(EGP:egpCursor(owner()), Positions[7,vector2], Positions[8,vector2]) || owner():keyPressed("K")){
+        print("NEXT")
+        if(CurrentSong+1 < Songs:count()){
+            CurrentSong++
+            soundPlay(1,0, Songs[CurrentSong, string])
+            EGP:egpText(3, Songs[CurrentSong, string], vec2(38,45))
+        }
+    }   
+    
+}
+
+if(clk("play_sound")){
+    print("CLK")
+    if(Siguiente == 1){
+        if(CurrentSong+1 > Songs:count()){
+            CurrentSong = 1
+        }else{
+            CurrentSong++   
+        }
+    }
+    EGP:egpText(3, Songs[CurrentSong, string], vec2(38,45))
+    soundPlay(1,0, Songs[CurrentSong, string])
+    timer("play_sound", 40000 + (SongsDuration[CurrentSong, number] * 1000))
+}

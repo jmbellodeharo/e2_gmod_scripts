@@ -1,0 +1,228 @@
+@name scfi city
+@inputs 
+@outputs 
+@persist Num_Holos:number Cars:array Speed:number Speeds:array Sounds:array Scale CloseToSurface
+@trigger 
+@strict
+
+runOnTick(1)
+
+#@model models/Kleiner.mdl
+
+# Sounds
+#    ambient/alarms/apc_alarm_pass1.wav
+#    ambient/alarms/manhack_alert_pass1.wav
+#    ambient/alarms/scanner_alert_pass1.wav
+#    ambient/ambience/wind_light02_loop.wav
+
+# Models
+#    models/props_lab/warp_sheet
+#    models/props_combine/masterinterface01c
+#    models/Kleiner.mdl
+
+function create_building(Size:vector, Position:vector2){
+
+    holoCreate(Num_Holos)
+    holoScale(Num_Holos, Size)
+    holoPos(Num_Holos, entity():pos() + vec(Position:x(),Position:y(),abs(Size:z())*CloseToSurface))
+    holoMaterial(Num_Holos, "sprops/sprops_grid_12x12")
+    holoColor(Num_Holos, vec(70,70,70))
+    Num_Holos++
+
+}
+
+function create_sky(Time:string){
+    holoCreate(Num_Holos)
+    holoScale(Num_Holos, -vec(20,20,20)*Scale)
+    holoPos(Num_Holos, entity():pos() + vec(0,0,20*CloseToSurface)*Scale)
+    if(Time == "night"){
+        holoMaterial(Num_Holos, "models/props_lab/warp_sheet")
+        holoColor(Num_Holos, vec(70,70,70))
+    }else{
+        holoMaterial(Num_Holos, "sprops/textures/sprops_metal4")
+    }
+    Num_Holos++
+}
+
+function create_surface(Size:vector){
+    
+    holoCreate(Num_Holos)
+    holoScale(Num_Holos, Size)
+    holoPos(Num_Holos, entity():pos() + vec(0,0,118)*Scale)
+    holoMaterial(Num_Holos, "models/props/cs_office/clouds")
+    holoColor(Num_Holos, vec(20,20,20))
+    Num_Holos++
+    
+    holoCreate(Num_Holos)
+    holoScale(Num_Holos, -Size)
+    holoPos(Num_Holos, entity():pos() + vec(0,0,118)*Scale)
+    holoMaterial(Num_Holos, "models/props/cs_office/clouds")
+    holoColor(Num_Holos, vec(20,20,20))
+    Num_Holos++
+    
+    holoCreate(Num_Holos)
+    holoScale(Num_Holos, vec(20,20,0.5)*Scale)
+    holoPos(Num_Holos, entity():pos() + vec(0,0,0)*Scale)
+    holoMaterial(Num_Holos, "models/props_lab/cornerunit_cloud")
+    holoColor(Num_Holos, vec(140,140,140))
+    Num_Holos++
+    
+    holoCreate(Num_Holos)
+    holoScale(Num_Holos, -vec(20,20,0.5)*Scale)
+    holoPos(Num_Holos, entity():pos() + vec(0,0,0)*Scale)
+    holoMaterial(Num_Holos, "models/props_lab/cornerunit_cloud")
+    holoColor(Num_Holos, vec(140,140,140))
+    Num_Holos++
+    
+}
+
+function create_car(Color:vector, Position:vector, Speed:number){
+    holoCreate(Num_Holos)
+    holoScale(Num_Holos, vec(1,0.5,0.1)*Scale)
+    holoPos(Num_Holos,entity():pos() + Position)
+    holoColor(Num_Holos, Color)
+    Speeds:pushNumber(Speed)
+    Cars:pushNumber(Num_Holos)
+    Num_Holos++
+}
+
+function xyzAxis(){
+        # X
+        holoCreate(100)
+        holoPos(100, entity():pos() + vec(20,0,10))
+        holoColor(100, vec(255,0,0))
+        holoScale(100, vec(0.1,0.1,0.1))
+        holoModel(100, "cube")
+        # Y
+        holoCreate(101)
+        holoPos(101, entity():pos() + vec(0,20,10))
+        holoColor(101, vec(0,255,0))
+        holoScale(101, vec(0.1,0.1,0.1))
+        holoModel(101, "cube")
+        # Z
+        holoCreate(102)
+        holoPos(102, entity():pos() + vec(0,0,30))
+        holoColor(102, vec(0,0,255))
+        holoScale(102, vec(0.1,0.1,0.1))
+        holoModel(102, "cube")
+}
+
+if(first()){
+    Scale = 1
+    CloseToSurface = 6
+    Num_Holos = 0
+    IsPlaying = 0
+    # xyzAxis()
+    create_sky("night")
+    create_surface(vec(20,20,20.5)*Scale)
+    create_building(vec(3,3,1)*Scale, vec2(80,80)*Scale)
+    create_building(vec(3,3,5)*Scale, vec2(44,44)*Scale)
+    create_building(vec(3,3,8)*Scale, vec2(44,80)*Scale)
+    create_building(vec(3,3,11)*Scale, vec2(-80,-80)*Scale)
+    create_building(vec(3,3,9)*Scale, vec2(-44,-44)*Scale)
+    create_building(vec(3,3,3)*Scale, vec2(-44,-80)*Scale)
+    create_building(vec(3,3,8)*Scale, vec2(80,-80)*Scale)
+    create_building(vec(3,3,17)*Scale, vec2(44,-44)*Scale)
+    create_building(vec(3,3,8)*Scale, vec2(44,-80)*Scale)
+    create_building(vec(3,3,8)*Scale, vec2(-80,80)*Scale)
+    create_building(vec(3,3,16)*Scale, vec2(-44,44)*Scale)
+    create_building(vec(3,3,7)*Scale, vec2(-44,80)*Scale)
+    create_car(vec(255,0,0), vec(80,0,10)*Scale, 1) # RED
+    create_car(vec(255,255,0), vec(-80,0,10)*Scale, 0.5) # YELLOW
+    create_car(vec(255,0,255), vec(0,-80,30)*Scale, 2) # PINK
+    create_car(vec(0,255,255), vec(80,0,80)*Scale, 1.5) # TEAL
+    create_car(vec(0,0,255), vec(-80,0,100)*Scale, 2.5) #BLUE
+    Sounds[1,string] = "ambient/alarms/scanner_alert_pass1.wav"
+    Sounds[2,string] = "ambient/alarms/apc_alarm_pass1.wav"
+    Sounds[3,string] = "ambient/alarms/manhack_alert_pass1.wav"
+    entity():soundPlay(103,0,Sounds[2,string])
+    timer("play_sound", 25000)
+    SoundIndex = 1
+}
+    
+foreach(K,V:number=Cars){
+    if(K == 1){
+        
+        if((entity():pos()-holoPos(V)):x() <= 0){
+            holoAng(V, ang(0,0,0))
+            holoPos(V, holoPos(V) + vec(-Speeds[K,number],0,0)*Scale)
+        }
+        elseif((entity():pos()-holoPos(V)):x() > 0){
+            holoAng(V, ang(0,90,0))
+            holoPos(V, holoPos(V) + vec(0,Speeds[K,number],0)*Scale)
+        }
+        if((entity():pos()-holoPos(V)):y() < -110*Scale){
+            holoPos(V, entity():pos() + vec(80,0,10)*Scale)
+            holoAng(V, ang(0,0,0))
+        }
+    }
+    elseif(K == 2){
+        
+        if((entity():pos()-holoPos(V)):x() > 0){
+            holoAng(V, ang(0,0,0))
+            holoPos(V, holoPos(V) + vec(Speeds[K,number],0,0)*Scale)
+        }
+        elseif((entity():pos()-holoPos(V)):x() <= 0){
+            holoAng(V, ang(0,90,0))
+            holoPos(V, holoPos(V) + vec(0,-Speeds[K,number],0)*Scale)
+        }
+        if((entity():pos()-holoPos(V)):y() > 110*Scale){
+            holoPos(V, entity():pos() + vec(-80,0,10)*Scale)
+            holoAng(V, ang(0,0,0))
+        }
+    }
+    elseif(K == 3){
+        # print(entity():pos()-holoPos(V))
+        if((entity():pos()-holoPos(V)):x() <= 0){
+            holoAng(V, ang(0,0,0))
+            holoPos(V, holoPos(V) + vec(-Speeds[K,number],0,0)*Scale)
+        }
+        elseif((entity():pos()-holoPos(V)):x() > 0){
+            holoAng(V, ang(0,90,0))
+            holoPos(V, holoPos(V) + vec(0,Speeds[K,number],0)*Scale)
+        }
+        if((entity():pos()-holoPos(V)):y() < -110*Scale){
+            holoPos(V, entity():pos() + vec(0,-80,30)*Scale)
+            holoAng(V, ang(0,0,0))
+        }
+    }elseif(K == 4){
+        
+        if((entity():pos()-holoPos(V)):x() <= 0){
+            holoAng(V, ang(0,0,0))
+            holoPos(V, holoPos(V) + vec(-Speeds[K,number],0,0)*Scale)
+        }
+        elseif((entity():pos()-holoPos(V)):x() > 0){
+            holoAng(V, ang(0,90,0))
+            holoPos(V, holoPos(V) + vec(0,Speeds[K,number],0)*Scale)
+        }
+        if((entity():pos()-holoPos(V)):y() < -110*Scale){
+            holoPos(V, entity():pos() + vec(80,0,80)*Scale)
+            holoAng(V, ang(0,0,0))
+        }
+    }
+    elseif(K == 5){
+        
+        if((entity():pos()-holoPos(V)):x() > 0){
+            holoAng(V, ang(0,0,0))
+            holoPos(V, holoPos(V) + vec(Speeds[K,number],0,0)*Scale)
+        }
+        elseif((entity():pos()-holoPos(V)):x() <= 0){
+            holoAng(V, ang(0,90,0))
+            holoPos(V, holoPos(V) + vec(0,-Speeds[K,number],0)*Scale)
+        }
+        if((entity():pos()-holoPos(V)):y() > 110*Scale){
+            holoPos(V, entity():pos() + vec(-80,0,100)*Scale)
+            holoAng(V, ang(0,0,0))
+        }
+    }
+}
+
+if(clk("play_sound")) {
+        entity():soundPlay(103,0,Sounds[SoundIndex,string])
+        timer("play_sound", 25000)
+        SoundIndex++
+        if(SoundIndex > Sounds:count()){
+            SoundIndex = 1
+        }
+}
+

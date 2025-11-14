@@ -1,0 +1,202 @@
+@name forest
+@inputs
+@outputs
+@persist Shape:string NumHolo RandomPosVec:vector IsPlaying
+@trigger
+#@model models/hunter/blocks/cube025x025x025.mdl
+
+function shapes_3d(Shape:string){
+    if(Shape == "tree"){
+        for(I = 1, 15){
+            Random = randint(3)
+            RandomSide = randint(2)
+            RandomXY = random(0.1,0.6)
+            if(RandomSide == 1){
+                RandomPosVec = vec(randint(-60,60),randint(-60,-20),randint(5,10))
+            }else{
+                RandomPosVec = vec(randint(-60,10),randint(20,60),randint(5,10))
+            }
+
+            holoCreate(NumHolo)
+            holoPos(NumHolo, entity():pos() + RandomPosVec)
+            holoColor(NumHolo, vec(139,69,19))
+            holoScale(NumHolo, vec(RandomXY,RandomXY,1.5))
+            holoModel(NumHolo, "hq_cylinder")
+            #holoMaterial(NumHolo, "models/props_foliage/oak_tree01")
+            NumHolo += 1
+            holoCreate(NumHolo)
+            holoPos(NumHolo, holoEntity(NumHolo-1):pos() + vec(0,0,15))
+            holoColor(NumHolo, vec(0,125,0))
+            holoScale(NumHolo, vec(1.5,1.5,1.5))
+            holoModel(NumHolo, "hq_sphere")
+            #holoMaterial(NumHolo, "models/props_foliage/oak_tree01")
+            NumHolo += 1            
+            
+            #Tree with one branch
+            if(Random == 1){
+                #first branch
+                holoCreate(NumHolo)
+                holoPos(NumHolo, holoEntity(NumHolo-2):pos() + vec(1.7,0,1.5))
+                holoColor(NumHolo, vec(139,69,19))
+                holoScale(NumHolo, vec(0.05,0.05,0.5))
+                holoAng(NumHolo, ang(45,0,0))
+                holoModel(NumHolo, "hq_cylinder")
+                NumHolo += 1
+            #Tree with two branches
+            }elseif(Random == 2){
+                #first branch
+                holoCreate(NumHolo)
+                holoPos(NumHolo, holoEntity(NumHolo-2):pos() + vec(1.7,0,2.5))
+                holoColor(NumHolo, vec(139,69,19))
+                holoScale(NumHolo, vec(0.05,0.05,0.5))
+                holoAng(NumHolo, ang(45,0,0))
+                holoModel(NumHolo, "hq_cylinder")
+                NumHolo += 1
+                #second branch
+                holoCreate(NumHolo)
+                holoPos(NumHolo, holoEntity(NumHolo-3):pos() + vec(-2,0,0.5))
+                holoColor(NumHolo, vec(139,69,19))
+                holoScale(NumHolo, vec(0.05,0.05,0.5))
+                holoAng(NumHolo, ang(-45,0,0))
+                holoModel(NumHolo, "hq_cylinder")
+                NumHolo += 1
+            #Tree with two branches, one of them with leaves
+            }elseif(Random == 3){
+                #first branch
+                holoCreate(NumHolo)
+                holoPos(NumHolo, holoEntity(NumHolo-2):pos() + vec(1.7,0,1.5))
+                holoColor(NumHolo, vec(139,69,19))
+                holoScale(NumHolo, vec(0.05,0.05,0.5))
+                holoAng(NumHolo, ang(45,0,0))
+                holoModel(NumHolo, "hq_cylinder")
+                NumHolo += 1
+                #second branch
+                holoCreate(NumHolo)
+                holoPos(NumHolo, holoEntity(NumHolo-3):pos() + vec(-2,0,0.5))
+                holoColor(NumHolo, vec(139,69,19))
+                holoScale(NumHolo, vec(0.05,0.05,0.5))
+                holoAng(NumHolo, ang(-45,0,0))
+                holoModel(NumHolo, "hq_cylinder")
+                NumHolo += 1
+                #leafes
+                holoCreate(NumHolo)
+                holoPos(NumHolo, holoEntity(NumHolo-1):pos() + vec(-3,0,3.5))
+                holoColor(NumHolo, vec(0,128,0))
+                holoScale(NumHolo, vec(0.5,0.5,0.5))
+                holoModel(NumHolo, "hq_sphere")
+                NumHolo += 1
+            }
+            
+    }
+        
+    }elseif(Shape == "grass"){
+        holoCreate(NumHolo)
+        holoPos(NumHolo, entity():pos())
+        holoColor(NumHolo, vec(0,255,0))
+        holoScale(NumHolo, vec(12,12,0.5))
+        holoModel(NumHolo, "cube")
+        #holoMaterial(NumHolo, "phoenix_storms/ps_grass")
+    }elseif(Shape == "path"){
+        holoCreate(NumHolo)
+        holoPos(NumHolo, entity():pos())
+        holoColor(NumHolo, vec(222,184,135))
+        holoScale(NumHolo, vec(12,2,0.57))
+        holoModel(NumHolo, "cube")
+        #holoMaterial(NumHolo, "phoenix_storms/ps_grass")
+    }elseif(Shape == "well"){
+        
+    }elseif(Shape == "house"){
+        
+    }elseif(Shape == "silo"){
+        
+    }elseif(Shape == "car"){
+        
+    }elseif(Shape == "lake"){
+        holoCreate(NumHolo)
+        holoPos(NumHolo, entity():pos() + vec(40,40,-2))
+        holoColor(NumHolo, vec(0,191,255))
+        holoScale(NumHolo, vec(3,3,1))
+        holoModel(NumHolo, "hq_cube")
+        #holoMaterial(NumHolo, "models/neatrotexture/alpha/water1")
+        NumHolo += 1
+        holoCreate(NumHolo)
+        holoPos(NumHolo, holoEntity(NumHolo-1):pos() + vec(14,14,0))
+        holoColor(NumHolo, vec(128,128,128))
+        holoScale(NumHolo, vec(3,2,2.5))
+        holoModel(NumHolo, "hq_sphere")
+        #holoMaterial(NumHolo, "models/props_wasteland/rockcliff02b")
+        NumHolo += 1
+        holoCreate(NumHolo)
+        holoPos(NumHolo, holoEntity(NumHolo-2):pos() + vec(-14,14,0))
+        holoColor(NumHolo, vec(128,128,128))
+        holoScale(NumHolo, vec(3,2,3))
+        holoModel(NumHolo, "hq_sphere")
+        #holoMaterial(NumHolo, "models/props_wasteland/rockcliff02b")
+        NumHolo += 1
+        holoCreate(NumHolo)
+        holoPos(NumHolo, holoEntity(NumHolo-3):pos() + vec(-14,-10,0))
+        holoColor(NumHolo, vec(128,128,128))
+        holoScale(NumHolo, vec(2,3,2))
+        holoModel(NumHolo, "hq_sphere")
+        #holoMaterial(NumHolo, "models/props_wasteland/rockcliff02b")
+        NumHolo += 1
+        holoCreate(NumHolo)
+        holoPos(NumHolo, holoEntity(NumHolo-4):pos() + vec(14,-11,0))
+        holoColor(NumHolo, vec(128,128,128))
+        holoScale(NumHolo, vec(2,3,2.1))
+        holoModel(NumHolo, "hq_sphere")
+        #holoMaterial(NumHolo, "models/props_wasteland/rockcliff02b")
+        NumHolo += 1
+        holoCreate(NumHolo)
+        holoPos(NumHolo, holoEntity(NumHolo-5):pos() + vec(0,-18,0))
+        holoColor(NumHolo, vec(128,128,128))
+        holoScale(NumHolo, vec(2,2,1.4))
+        holoModel(NumHolo, "hq_sphere")
+        #holoMaterial(NumHolo, "models/props_wasteland/rockcliff02b")
+        NumHolo += 1
+        
+    }
+    if(Shape != "tree" || Shape != "lake"){
+        NumHolo += 1
+    }
+}
+
+function xyzAxis(){
+        holoCreate(NumHolo)
+        holoPos(NumHolo, entity():pos() + vec(20,0,10))
+        holoColor(NumHolo, vec(255,0,0))
+        holoScale(NumHolo, vec(0.1,0.1,0.1))
+        holoModel(NumHolo, "cube")
+        NumHolo += 1
+        holoCreate(NumHolo)
+        holoPos(NumHolo, entity():pos() + vec(0,20,10))
+        holoColor(NumHolo, vec(0,255,0))
+        holoScale(NumHolo, vec(0.1,0.1,0.1))
+        holoModel(NumHolo, "cube")
+        NumHolo += 1
+        holoCreate(NumHolo)
+        holoPos(NumHolo, entity():pos() + vec(0,0,30))
+        holoColor(NumHolo, vec(0,0,255))
+        holoScale(NumHolo, vec(0.1,0.1,0.1))
+        holoModel(NumHolo, "cube")
+        NumHolo += 1
+}
+
+
+if(!IsPlaying) {
+        entity():soundPlay(100,0,"ambient/forest_day.wav")
+        IsPlaying = 1
+}elseif(!soundPlaying(100)) {
+        soundStop(100)
+        IsPlaying = 0
+}
+
+if(first()){
+    NumHolo = 1 
+    xyzAxis()
+    shapes_3d("grass")
+    shapes_3d("path")
+    shapes_3d("tree")
+    shapes_3d("lake")
+    print(NumHolo)
+}

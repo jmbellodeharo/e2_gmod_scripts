@@ -1,0 +1,180 @@
+@name orbiting_planets
+@inputs EGP:wirelink
+@outputs
+@persist Num_Holos Positions:array Speed:array HitPos:vector2 Size:array
+@trigger 
+@strict
+
+interval(10)
+
+function crear_domo(Visible){
+
+    holoCreate(Num_Holos)
+    holoPos(Num_Holos, entity():pos() + vec(0,0,0))
+    holoScaleUnits(Num_Holos, vec(1000,1000,1000))
+    holoMaterial(Num_Holos, "models/props_lab/warp_sheet")
+    holoModel(Num_Holos, "hq_sphere")
+    holoColor(Num_Holos, vec(60,60,60))
+    if(!Visible){
+        holoAlpha(Num_Holos, 0)   
+    }
+    Num_Holos++  
+    
+    holoCreate(Num_Holos)
+    holoPos(Num_Holos, entity():pos() + vec(0,0,0))
+    holoScaleUnits(Num_Holos, -vec(1000,1000,1000))
+    holoMaterial(Num_Holos, "models/props_lab/warp_sheet")
+    holoModel(Num_Holos, "hq_sphere")
+    holoColor(Num_Holos, vec(60,60,60))
+    if(!Visible){
+        holoAlpha(Num_Holos, 0)   
+    }
+    Num_Holos++
+    
+}
+
+function crear_superficie(){
+    
+    holoCreate(Num_Holos)
+    holoPos(Num_Holos, entity():pos() + vec(0,0,0))
+    holoScaleUnits(Num_Holos, vec(1000,1000,10))
+    holoMaterial(Num_Holos, "sprops/textures/sprops_rubber2")
+    holoModel(Num_Holos, "hq_cylinder")
+    holoColor(Num_Holos, vec(60,60,60))
+    Num_Holos++
+    
+}
+
+function crear_planeta_estrella(Position:vector, Size:vector, Color:vector){
+    holoCreate(Num_Holos)
+    holoPos(Num_Holos, entity():pos() + Position)
+    holoScaleUnits(Num_Holos, Size)
+    holoMaterial(Num_Holos, "sprops/textures/sprops_rubber2")
+    holoModel(Num_Holos, "hq_sphere")
+    holoColor(Num_Holos, Color)
+    Num_Holos++
+    
+    holoCreate(Num_Holos)
+    holoPos(Num_Holos, holoEntity(Num_Holos - 1):pos())
+    holoScaleUnits(Num_Holos, Size + vec(2,2,2))
+    holoMaterial(Num_Holos, "sprops/textures/sprops_rubber2")
+    holoModel(Num_Holos, "hq_sphere")
+    holoColor(Num_Holos, Color)
+    holoAlpha(Num_Holos, 150)
+    Num_Holos++
+
+}
+
+function pressed(){
+    for(I = 0, Num_Holos - 2, 1){
+        if(inrange(EGP:egpCursor(owner()), EGP:egpPos(I+Num_Holos), EGP:egpPos(I+Num_Holos) + 10)){
+            print("MAS -->" + I:toString())
+            holoScaleUnits(I, vec(holoScaleUnits(I):x() + 1,holoScaleUnits(I):y() + 1,holoScaleUnits(I):z() + 1))
+            # holoScaleUnits(I + 1, vec(holoScaleUnits(I + 1):x() + 1,holoScaleUnits(I + 1):y() + 1,holoScaleUnits(I + 1):z() + 1))
+        }elseif(inrange(EGP:egpCursor(owner()), EGP:egpPos(I+Num_Holos*2), EGP:egpPos(I+Num_Holos*2) + 10)){
+            print("MENOS -->" + I:toString())
+            holoScaleUnits(I, vec(holoScaleUnits(I):x() - 1,holoScaleUnits(I):y() - 1,holoScaleUnits(I):z() - 1))
+            # holoScaleUnits(I + 1, vec(holoScaleUnits(I + 1):x() - 1,holoScaleUnits(I + 1):y() - 1,holoScaleUnits(I + 1):z() - 1))
+        }elseif(inrange(EGP:egpCursor(owner()), EGP:egpPos(Num_Holos*4), EGP:egpPos(Num_Holos*4) + 10)){
+            print("RESET -->" + I:toString())
+            Contador = 1
+            for(I=0, Num_Holos - 4, 2){
+                print(Size[I, vector])
+                holoScaleUnits(I, Size[Contador, vector])
+                holoScaleUnits(I + 1, Size[Contador, vector] + vec(2,2,2))
+                Contador++
+            }
+        }
+        
+    }
+}
+
+if(first()){
+    
+    # MUSIC
+    entity():soundPlay(103,0,"music/hl2_song2.mp3")
+    timer("playSong",150000)
+    
+    # HOLOGRAM CREATION
+    Num_holos = 0 
+
+    Positions:pushVector(vec(40, 40, 100))
+    Positions:pushVector(vec(140, 140, 40))
+    Positions:pushVector(vec(100, 100, 150))
+    Positions:pushVector(vec(-40, -40, 80))
+    Positions:pushVector(vec(-140, -140, 100))
+    Positions:pushVector(vec(-100, -100, 150))
+
+    Speed:pushNumber(20)
+    Speed:pushNumber(40)
+    Speed:pushNumber(60)
+    Speed:pushNumber(80)
+    Speed:pushNumber(100)
+    Speed:pushNumber(10)
+    
+    Size:pushVector(vec(12,12,12))
+    Size:pushVector(vec(12,12,12))
+    Size:pushVector(vec(12,12,12))
+    Size:pushVector(vec(12,12,12))
+    Size:pushVector(vec(12,12,12))
+    Size:pushVector(vec(12,12,12))
+    
+    crear_planeta_estrella(Positions[1, vector], Size[1, vector], vec(255,0,0))
+    crear_planeta_estrella(Positions[2, vector], Size[2, vector], vec(0,255,0))
+    crear_planeta_estrella(Positions[3, vector], Size[3, vector], vec(255,0,255))
+    crear_planeta_estrella(Positions[4, vector], Size[4, vector], vec(255,255,255))
+    crear_planeta_estrella(Positions[5, vector], Size[5, vector], vec(255,255,0))
+    crear_planeta_estrella(Positions[6, vector], Size[6, vector], vec(0,0,255))
+    
+    crear_domo(1)
+    crear_superficie()
+    
+    # EGP
+    EGP:egpClear()
+    EGP:egpDrawTopLeft(1)
+    print(Num_Holos)
+    ContadorPlanetas = 0
+    for(I=0, Num_Holos - 4, 1){
+        # Draw Planet and Atmosphere texts
+        if(mod(I,2) == 0){
+            EGP:egpText(I+1, "Planet " + ContadorPlanetas, vec2(10, 15 * I))
+            EGP:egpColor(I + 1, vec(0, 0, 228))
+        }elseif(mod(I,2) == 1){
+            EGP:egpText(I+1, "Atmosphere " + ContadorPlanetas, vec2(10, 15 * I))
+            EGP:egpColor(I + 1, vec(173, 216, 230))
+            ContadorPlanetas++
+        }
+        # Draw buttons
+        EGP:egpText(I + Num_Holos, "+", vec2(130 + 5, 15 * I))
+        EGP:egpColor(I + Num_Holos, vec(0,255,0))
+        EGP:egpText(I + Num_Holos*2, "-", vec2(150 + 10, 15 * I))
+        EGP:egpColor(I + Num_Holos*2, vec(255,0,0))
+    }
+    EGP:egpText(Num_Holos*4, "RESET", vec2(10, 15 * Num_Holos ))
+    EGP:egpColor(Num_Holos*4, vec(255, 255, 0))
+    EGP:egpDrawTopLeft(0)
+    
+}
+
+if(owner():keyUse() && EGP:egpCursor(owner()):x() != -1){
+    print(EGP:egpCursor(owner()))
+    pressed() 
+}else{
+}
+
+Counter = 0
+PositionsC = 1
+while(Counter < Num_Holos - 2){
+    holoPos(Counter, vec(entity():pos():x() + cos(curtime() * Speed[PositionsC, number]) * Positions[PositionsC, vector]:x(), entity():pos():y() + sin(curtime() * Speed[PositionsC, number]) * Positions[PositionsC, vector]:y(), entity():pos():z() + Positions[PositionsC, vector]:z()))
+    holoPos(Counter + 1, vec(holoEntity(Counter):pos():x(), holoEntity(Counter):pos():y(), holoEntity(Counter):pos():z()))
+    Counter += 2
+    PositionsC++
+}
+
+if(clk("playSong")) {
+    entity():soundPlay(103,0,"music/hl2_song2.mp3")
+    timer("playSong",150000)
+}
+
+
+
